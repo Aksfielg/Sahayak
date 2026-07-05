@@ -1,0 +1,462 @@
+/* Hide default Streamlit sidebar menu */
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+/* Base styles and variables */
+:root {
+    --primary-blue: #2F6FED;
+    --primary-teal: #1D9E75;
+    --bg-dark: #0B1120;
+    --card-bg: #141B2D;
+    --text-light: #E6E9F0;
+    --text-muted: #94A3B8;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Overall Background */
+body, .stApp {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-light) !important;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6, p, div, span, label {
+    color: var(--text-light) !important;
+}
+
+.stMarkdown p {
+    color: var(--text-light) !important;
+}
+
+/* Remove default background for main block */
+.main > div > div > div[data-testid="stVerticalBlock"] {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Expanders and Containers */
+.stExpander, div[data-testid="stVerticalBlock"] > div > div > div[data-testid="stVerticalBlock"] {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+}
+
+div[data-testid="stExpanderDetails"] {
+    background-color: var(--card-bg) !important;
+}
+
+/* Custom UI Cards */
+.custom-card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    padding: 1.5rem !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2) !important;
+    color: var(--text-light) !important;
+}
+
+/* Gradient Hero */
+.hero-banner {
+    background: linear-gradient(135deg, var(--card-bg) 0%, #0F172A 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-teal), var(--primary-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text-light) !important;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+/* Custom Buttons */
+.stButton > button {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s !important;
+}
+
+.stButton > button[kind="primary"] {
+    background-color: var(--primary-teal) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #24bd8c !important;
+    box-shadow: 0 0 10px rgba(29, 158, 117, 0.5) !important;
+}
+
+/* Phone Mockup */
+.phone-mockup {
+    background-color: var(--bg-dark);
+    border-radius: 24px;
+    padding: 1rem;
+    border: 8px solid #1E293B;
+    margin: 1.5rem 0;
+    max-width: 450px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.message-bubble {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0 16px 16px 16px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.5;
+}
+
+.message-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted) !important;
+    margin-top: 0.5rem;
+    text-align: right;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: #1E293B;
+    color: var(--text-light) !important;
+    border: 1px solid var(--border-color);
+}
+.badge.info { background-color: rgba(47, 111, 237, 0.2); color: #60A5FA !important; border-color: rgba(96, 165, 250, 0.3); }
+.badge.success { background-color: rgba(29, 158, 117, 0.2); color: #34D399 !important; border-color: rgba(52, 211, 153, 0.3); }
+
+/* Override st.code block backgrounds */
+pre {
+    background-color: #0F172A !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* -------------------------------------
+   LANDING PAGE ANIMATIONS & COMPONENTS
+   ------------------------------------- */
+
+/* Animated Gradient Hero Background */
+.hero-animated {
+    background: linear-gradient(135deg, #0B1120 0%, #141B2D 40%, #0c4a4e 80%, #0f172a 100%);
+    background-size: 300% 300%;
+    animation: gradientShift 10s ease infinite;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 4rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Pulsing Glow Orb */
+.glow-orb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(29, 158, 117, 0.15) 0%, rgba(0,0,0,0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    animation: pulseOrb 4s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes pulseOrb {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.6; }
+    100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+/* Staggered Fade In Up */
+.fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.25s; }
+.delay-3 { animation-delay: 0.4s; }
+.delay-4 { animation-delay: 0.55s; }
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CTA Button Hover Override */
+.premium-btn { display: block; width: 100%; }
+.premium-btn > div { transition: all 0.2s ease !important; }
+.premium-btn:hover {
+    transform: scale(1.03) translateY(-2px);
+}
+
+/* Agent Card Flow */
+.agent-flow-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 15px;
+    margin: 1rem 0;
+}
+
+.agent-card {
+    flex: 1;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.5rem;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    animation: slideInRight 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.agent-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.agent-card:hover .agent-icon {
+    animation: bounceIcon 0.5s ease;
+}
+
+.agent-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounceIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.stagger-0 { animation-delay: 0.1s; }
+.stagger-1 { animation-delay: 0.25s; }
+.stagger-2 { animation-delay: 0.4s; }
+.stagger-3 { animation-delay: 0.55s; }
+
+/* Flow Connector */
+.flow-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.conn-stagger-1 { animation-delay: 0.3s; }
+.conn-stagger-2 { animation-delay: 0.45s; }
+.conn-stagger-3 { animation-delay: 0.6s; }
+
+.animated-arrow {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-teal), transparent);
+    background-size: 200% 100%;
+    animation: flowLine 1.5s linear infinite;
+    position: relative;
+}
+
+.animated-arrow::after {
+    content: '▶';
+    position: absolute;
+    right: -5px;
+    top: -9px;
+    color: var(--primary-teal);
+    font-size: 14px;
+}
+
+@keyframes flowLine {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Spacing & Layout */
+.section-spacer {
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+}
+
+/* Page Transition Fade */
+.stApp > header + div {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+/* Slide Up and Fade In for Results */
+.slide-up-fade {
+    animation: slideUpFade 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Animated Stepper (Console) */
+.stepper-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+}
+.step-item.active {
+    color: var(--text-light);
+    opacity: 1;
+}
+.step-item.completed {
+    color: var(--primary-teal);
+    opacity: 1;
+}
+.step-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1E293B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+.step-item.active .step-icon {
+    background: var(--primary-blue);
+    box-shadow: 0 0 10px rgba(47, 111, 237, 0.5);
+    color: white;
+}
+.step-item.completed .step-icon {
+    background: var(--primary-teal);
+    color: white;
+}
+.step-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Animated Progress Bar (Dashboard) */
+.custom-progress-container {
+    width: 100%;
+    height: 12px;
+    background: #1E293B;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 1rem 0;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+.custom-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1D9E75, #2F6FED);
+    background-size: 200% 100%;
+    animation: shimmerProgress 2s infinite linear;
+    transition: width 0.4s ease;
+    border-radius: 999px;
+}
+@keyframes shimmerProgress {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+/* Status Dots (Reasoning) */
+.status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+.dot-real {
+    background-color: #34D399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+    animation: pulseReal 2s infinite alternate;
+}
+.dot-mock {
+    background-color: #FBBF24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+    animation: pulseMock 2s infinite alternate;
+}
+@keyframes pulseReal { 0% { box-shadow: 0 0 4px #34D399; } 100% { box-shadow: 0 0 12px #34D399; } }
+@keyframes pulseMock { 0% { box-shadow: 0 0 4px #FBBF24; } 100% { box-shadow: 0 0 12px #FBBF24; } }
+
+/* Chart and Expander Animations */
+div[data-testid="stPlotlyChart"] {
+    animation: scaleIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+div[data-testid="stExpanderDetails"] > div {
+    animation: fadeIn 0.4s ease;
+}
+
+/* Form controls hover states */
+.stSelectbox > div > div { transition: all 0.2s ease; }
+.stSelectbox > div > div:hover { border-color: var(--primary-teal); box-shadow: 0 0 8px rgba(29, 158, 117, 0.3); }
+
+/* Running Button Glow */
+.running-btn button {
+    animation: buttonPulse 1.5s infinite alternate !important;
+}
+@keyframes buttonPulse {
+    0% { box-shadow: 0 0 0 rgba(29, 158, 117, 0.4); transform: scale(1); }
+    100% { box-shadow: 0 0 15px rgba(29, 158, 117, 0.8); transform: scale(1.02); }
+}

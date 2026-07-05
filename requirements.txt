@@ -1,0 +1,7 @@
+streamlit>=1.38
+plotly
+pandas
+groq
+google-generativeai
+python-dotenv
+fpdf2
