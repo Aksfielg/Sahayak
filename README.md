@@ -97,3 +97,5 @@ Setu AI doesn't rely on a single prompt. It utilizes four specialized agents wor
 
 ---
 *Built for the 2026 Future of Banking Hackathon.*
+
+**Tags:** `#ai` `#agents` `#fintech` `#streamlit` `#python` `#llm` `#hackathon` `#banking`
